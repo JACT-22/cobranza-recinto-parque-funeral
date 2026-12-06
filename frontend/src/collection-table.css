@@ -1,0 +1,81 @@
+/* Client lists keep the payment action visible without horizontal scrolling. */
+.collection-table {
+  table-layout: fixed;
+  white-space: normal;
+}
+
+.collection-table .collection-contract { width: 21%; }
+.collection-table .collection-name { width: 30%; }
+.collection-table .collection-balance { width: 142px; }
+.collection-table .collection-actions { width: 176px; }
+
+.collection-table th,
+.collection-table td {
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+.collection-table .amount { white-space: nowrap; }
+.collection-table td.collection-action { padding-inline: 12px; }
+.collection-table .collection-action .button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+@media (max-width: 900px) {
+  .collection-table,
+  .collection-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .collection-table colgroup { display: none; }
+  .collection-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .collection-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+    border-top: 1px solid #e9edf2;
+    padding: 20px 0;
+  }
+
+  .collection-table td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .collection-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 5px;
+    color: #64748b;
+    font-size: .72rem;
+    font-weight: 500;
+  }
+
+  .collection-table .client-name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .collection-table td.collection-action {
+    grid-column: 1 / -1;
+    padding: 0;
+    margin-top: 4px;
+    text-align: left;
+  }
+
+  .collection-table .collection-action .button { width: 100%; }
+}

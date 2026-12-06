@@ -1,0 +1,5 @@
+USE recinto_cobranza;
+
+ALTER TABLE clients
+  ADD COLUMN state VARCHAR(120) DEFAULT NULL AFTER city,
+  ADD COLUMN postal_code VARCHAR(12) DEFAULT NULL AFTER state;
